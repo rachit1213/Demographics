@@ -2,17 +2,29 @@ package com.abernathyclinic.medilabo.controller;
 
 import com.abernathyclinic.medilabo.domain.Patient;
 import com.abernathyclinic.medilabo.service.PatientService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(
+        origins = "http://localhost:8082",
+        allowedHeaders = "*",
+        methods = {
+                RequestMethod.GET,
+                RequestMethod.POST,
+                RequestMethod.PUT,
+                RequestMethod.DELETE
+        }
+)
 @RestController
-@RequestMapping("/patients")
+@RequestMapping("/api/patients")
 public class PatientController {
 
-    @Autowired
-    private PatientService patientService;
+    private final PatientService patientService;
+
+    public PatientController(PatientService patientService) {
+        this.patientService = patientService;
+    }
 
     // GET all patients
     @GetMapping
@@ -23,8 +35,7 @@ public class PatientController {
     // GET patient by ID
     @GetMapping("/{id}")
     public Patient getPatientById(@PathVariable Long id) {
-        return patientService.getPatientById(id)
-                .orElse(null);
+        return patientService.getPatientById(id).orElse(null);
     }
 
     // POST - Add new patient
